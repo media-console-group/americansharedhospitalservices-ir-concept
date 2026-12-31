@@ -1,0 +1,762 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('js')</script>
+<title>American Shared Hospital Services (NYSE American: AMS) | Investor Relations Concept</title>
+<meta name="description" content="An independent design concept for the American Shared Hospital Services (NYSE American: AMS) investor relations page. Not affiliated with American Shared Hospital Services; the official IR site is https://www.ashs.com/investors/.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300..800&amp;family=Spectral:ital,wght@0,400;0,600;1,400&amp;family=Red+Hat+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+/* mc:tokens */
+:root{
+  /* palette.mjs --brand "#003d79" --strategy restrained  (restrained)
+     accent   #003d79 oklch(0.363 0.116 254.2)
+     measured: white on --accent-ink 7.15:1, --accent-ink on --paper 6.95:1, --text-mid on --tint 5.65:1 */
+  --H: 254.2; --Hn: 254.2;
+  --accent:        oklch(0.78 0.113 254.2); /* bright: fills on light stock; text only on dark where --check proves >= 4.5; derived L0.78 */
+  --accent-lo:     oklch(0.78 0.113 254.2 / 0.14);
+  --accent-lt:     oklch(0.86 0.070 254.2); /* bright accent ON dark surfaces */
+  --accent-ink:    oklch(0.46 0.117 254.2); /* TEXT, links, primary-button background */
+  --accent-ink-d:  oklch(0.40 0.107 254.2); /* hover */
+  --ink:           oklch(0.26 0.010 254.2); /* headings */
+  --deep:          oklch(0.19 0.045 256);  /* real navy, deep */ /* permanently dark band */
+  --paper:         oklch(0.99 0.004 254.2);
+  --card:          oklch(0.996 0.001 254.2);
+  --tint:          oklch(0.965 0.016 254.2); /* .sec-tint band, concept note, card interiors */
+  --tint-2:        oklch(0.91 0.035 254.2); /* borders, ghost outlines, the darker of two light bands */
+  --text:          oklch(0.31 0.009 254.2);
+  --text-mid:      oklch(0.49 0.011 254.2);
+  --line:          oklch(0.30 0.010 254.2 / 0.13);
+  --line-d:        oklch(0.98 0.009 254.2 / 0.14);
+  /* surface-slot defaults (foundation surface block); retune in surface.css */
+  --sheet-edge:    oklch(0.40 0.107 254.2 / 0.26);
+  --blind:         oklch(1.00 0.000 0 / 0.5);
+  --blind-k:       oklch(1.00 0.000 0 / 0.85);
+  --sheet-neg:     oklch(0.98 0.009 254.2 / 0.05);
+  --serif:         'Open Sans', system-ui, sans-serif; /* display: the company site's own face */
+  --sans:          'Spectral', Georgia, serif; /* body */
+  --mono:          'Red Hat Mono', ui-monospace, monospace;
+  --wrap: 1140px; --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+palette.mjs: H 254.2 Hn 254.2 strategy restrained; 1 accent(s)
+bare           paper    card    tint  tint-2 |   deep 
+text          12.78   13.00   11.89   10.08  |
+text-mid       6.08    6.18    5.65    4.79  |
+ink           15.09   15.35   14.04   11.90  |
+accent-ink     6.95    7.07    6.47    5.48  |
+#fff                                         | 18.46  
+accent-lt                                    | 12.09  
+accent (D16)                                 |  9.24  
+btn  #fff/accent-ink 7.15  #fff/ink-d(hover) 9.25  deep/accent-lt(.btn-primary-light) 12.09  deep/accent(E6 traction) 9.24
+overlays text-mid on tint+blind 5.95  text-mid on tint+blind-k 6.16  text-mid on paper+accent-lo 5.57  accent-ink on paper+accent-lo 6.37  #fff on deep+sheet-neg 16.45  accent-lt on deep+sheet-neg 10.77
+! = required pair < 4.5 (gate fails)  ~ = < 4.5, not a text pair by contract (tint-2 = borders; bright accent as text needs >= 4.5, D16)
+/* mc:substrate 9576b9be1505 */
+/* mediaconsole substrate: inlined by scripts/scaffold.mjs, identical on every page. Never edit or retype it;
+   override in page/layer.css or page/surface.css (both load after it). Band: all. Hue-parametric: colours are
+   tokens or oklch(... var(--Hn)). Integrity: opaque nav, content visible without JS, print and forced-colors safe. */
+:where(:root){--wrap:1140px;--ease:cubic-bezier(0.22, 1, 0.36, 1)}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;scroll-padding-top:88px}
+body{font-family:var(--sans);color:var(--text);background:var(--paper);font-size:16px;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none} img,svg{display:block;max-width:100%} button{font:inherit;cursor:pointer}
+::selection{background:var(--accent-lt);color:var(--deep)}
+:focus-visible{outline:2px solid var(--accent-ink);outline-offset:3px;border-radius:2px}
+.sec-dark :focus-visible,.snapshot :focus-visible,footer :focus-visible{outline-color:var(--accent-lt)}
+.wrap{width:min(var(--wrap),100% - 44px);margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip-link{position:absolute;left:12px;top:-60px;z-index:200;background:var(--deep);color:#fff;padding:10px 16px;border-radius:6px;font-size:.85rem;transition:top .2s var(--ease)}
+.skip-link:focus{top:12px}
+.concept-note{background:var(--tint);color:var(--accent-ink-d);font-size:.78rem;text-align:center;padding:8px 16px;position:relative;z-index:101}
+.concept-note a{color:inherit;font-weight:600;text-decoration:underline}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;letter-spacing:-.01em;color:var(--ink)}
+h1{font-size:clamp(2.35rem,5.3vw,4rem)} h2{font-size:clamp(1.7rem,3.4vw,2.5rem)} h3{font-size:clamp(1.15rem,2vw,1.4rem)}
+p{max-width:68ch}
+.eyebrow{font-family:var(--mono);font-size:.72rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-ink);display:inline-flex;align-items:center;gap:9px;margin-bottom:16px}
+.eyebrow::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+.lead{font-size:clamp(1.08rem,1.7vw,1.3rem);line-height:1.55;color:var(--text-mid)}
+/* four house buttons: primary + ghost on light stock, primary-light + ghost-light on dark stock.
+   Text on dark uses --accent-lt, never --accent (D16: --accent may be a mid-L real brand colour; it is a fill). */
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:11px 22px;border-radius:8px;font-family:var(--sans);font-size:.82rem;font-weight:600;letter-spacing:.02em;border:1.5px solid transparent;background:transparent;transition:background .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease),transform .2s var(--ease)}
+.btn:hover{transform:translateY(-1px)} .btn .arw{font-family:var(--mono);transition:transform .2s var(--ease)} .btn:hover .arw{transform:translateX(3px)}
+.btn-primary{background:var(--accent-ink);color:#fff} .btn-primary:hover{background:var(--accent-ink-d)}
+.btn-ghost{border-color:var(--tint-2);color:var(--accent-ink)} .btn-ghost:hover{background:var(--tint);border-color:var(--accent-ink)}
+.btn-primary-light{background:var(--accent-lt);color:var(--deep)} .btn-primary-light:hover{background:var(--tint)}
+.btn-ghost-light{border-color:oklch(0.98 0.01 var(--Hn)/.4);color:#fff} .btn-ghost-light:hover{background:oklch(0.98 0.01 var(--Hn)/.1)}
+/* nav: opaque by rule (no translucency, no blur); markup is emitted by scaffold.mjs from page.json */
+.site-nav{position:sticky;top:0;z-index:100;background:var(--paper);border-bottom:1px solid var(--line);transition:box-shadow .3s var(--ease)}
+.site-nav.scrolled{box-shadow:0 6px 24px oklch(0.3 0.02 var(--Hn)/.07)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+.nav-brand{display:flex;align-items:center;gap:12px;min-height:44px;min-width:0}
+.nav-logo{display:flex;align-items:center;flex:none}
+.nav-logo img{height:26px;width:auto}
+.nav-name{font-family:var(--serif);font-size:1.2rem;line-height:1.1;color:var(--ink)}
+.nav-tick{font-family:var(--mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;color:var(--text-mid);border:1px solid var(--line);border-radius:5px;padding:4px 8px}
+.nav-links{display:flex;align-items:center;gap:24px;list-style:none}
+.nav-links a:not(.btn){font-size:.86rem;font-weight:500;color:var(--text-mid);transition:color .2s var(--ease)}
+.nav-links a:not(.btn):hover{color:var(--accent-ink)}
+.nav-links a.active{color:var(--ink);text-decoration:underline;text-underline-offset:7px;text-decoration-color:var(--accent);text-decoration-thickness:2px}
+.nav-burger{display:none;flex-direction:column;gap:5px;width:44px;height:44px;align-items:center;justify-content:center;background:none;border:none}
+.nav-burger span{width:22px;height:2px;background:var(--ink);border-radius:2px;transition:transform .25s var(--ease),opacity .2s}
+.nav-burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+/* bands: FLAT FILLS, the floor only; page/surface.css must override them (verify FAILs flat pages) */
+main{display:block;overflow-x:clip}   /* a translated reveal or wide motif can never widen the page */
+main>section{padding:clamp(56px,8vw,104px) 0}
+.sec-white{background:var(--paper)} .sec-tint{background:var(--tint)}
+.sec-dark{background:var(--deep);color:oklch(0.9 0.008 var(--Hn))}
+.sec-dark h1,.sec-dark h2,.sec-dark h3{color:#fff} .sec-dark .eyebrow{color:var(--accent-lt)} .sec-dark .eyebrow::before{background:var(--accent)}
+.sec-dark .lead{color:oklch(0.86 0.01 var(--Hn))}
+.sec-head{max-width:660px;margin-bottom:clamp(36px,5vw,56px)} .sec-head p{margin-top:14px}
+/* data sits on its own plate: table.fin cells are transparent, never paint a band behind figures */
+.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table.fin{width:100%;border-collapse:collapse;min-width:540px;font-size:.92rem}
+table.fin caption{text-align:left;font-family:var(--mono);font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--text-mid);padding:14px 20px;border-bottom:1px solid var(--line);background:var(--card)}
+table.fin th,table.fin td{text-align:left;padding:14px 20px;border-bottom:1px solid var(--line)}
+table.fin tbody tr:last-child td{border-bottom:none}
+table.fin td.num{font-family:var(--mono);text-align:right;color:var(--ink);font-weight:500}
+table.fin thead th{font-weight:700;color:var(--ink);background:var(--card)}
+footer{background:var(--deep);color:oklch(0.76 0.008 var(--Hn));padding:56px 0 28px}
+.fls{padding:32px 0 0;font-size:.78rem;line-height:1.7;color:oklch(0.68 0.008 var(--Hn));max-width:98ch} .fls b{color:oklch(0.85 0.01 var(--Hn))}
+.fls a{color:inherit;text-decoration:underline} .fls+.fls{padding-top:14px}
+.market-note{padding-top:18px;margin-top:18px;border-top:1px solid var(--line-d);font-size:.72rem;line-height:1.7;color:oklch(0.68 0.008 var(--Hn))}
+/* reveal: hidden only once motion.js has set html.js, so no-JS and JS failure show everything.
+   Direction variants set --reveal-from (components/motion-extra.css); stagger with style="--d:.08s". */
+.reveal{transition:opacity .65s var(--ease),transform .65s var(--ease);transition-delay:var(--d,0s)}
+.js .reveal:not(.in){opacity:0;transform:var(--reveal-from,translateY(20px))}
+/* motif pause: motion.js toggles .paused on #hero-motif off-screen, in a hidden tab, or via [data-motif-toggle] */
+.paused,.paused::before,.paused::after,.paused *,.paused *::before,.paused *::after{animation-play-state:paused!important}
+@media (max-width:900px){
+  .nav-burger{display:flex}
+  .nav-links{position:absolute;top:72px;left:0;right:0;flex-direction:column;align-items:flex-start;gap:2px;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 22px 20px;opacity:0;transform:translateY(-10px);visibility:hidden;pointer-events:none;transition:opacity .28s var(--ease),transform .28s var(--ease),visibility .28s;box-shadow:0 16px 30px oklch(0.3 0.02 var(--Hn)/.08)}
+  .nav-links.open{opacity:1;transform:none;visibility:visible;pointer-events:auto}
+  .nav-links li{width:100%} .nav-links a:not(.btn){display:block;padding:12px 0} .nav-links .btn{margin-top:10px;display:inline-flex}
+}
+@media (max-width:768px){ .footer-links a,.contact-col a{min-height:44px;display:flex;align-items:center} }   /* 44px tap targets; (0,1,1) so layer.css can restyle */
+@media (prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto!important}
+  .reveal{transition:none} .js .reveal:not(.in){opacity:1;transform:none}
+  .btn:hover{transform:none} [class*="motif"]{animation:none!important} [data-motif-toggle]{display:none}
+}
+/* print (D12): decoration off, every reveal shown, dark bands re-inked dark-on-white (backgrounds may not print).
+   A custom dark band must carry .sec-dark so this, its focus ring and its heading colour all apply. */
+@media print{
+  *,*::before,*::after{background-image:none!important;box-shadow:none!important;text-shadow:none!important;animation:none!important;transition:none!important}
+  .site-nav{position:static} .nav-burger,.skip-link,[data-motif-toggle]{display:none!important}
+  .js .reveal:not(.in){opacity:1!important;transform:none!important}
+  .sec-dark,.sec-dark *,.hero,.hero *,.snapshot,.snapshot *,footer,footer *{background-color:transparent!important;color:#111!important;border-color:#bbb!important}
+  .sec-white,.sec-tint,.sec-dark,footer{background-color:#fff!important;border-top:1px solid #bbb}
+  .btn{background:transparent!important;color:#111!important;border-color:#111!important}
+  .table-scroll{overflow:visible;background:#fff!important}
+  main>section{padding:28px 0}
+}
+/* forced colors: the UA repaints every band to Canvas, so bands get a system seam instead */
+@media (forced-colors:active){
+  .sec-white,.sec-tint,.sec-dark,footer{background-image:none;border-top:1px solid CanvasText}
+  .btn{border-color:ButtonText}
+  .nav-burger span{forced-color-adjust:none;background:CanvasText}
+  .table-scroll{border-color:CanvasText}
+}
+/* mc:layer */
+/* editorial-asymmetric: unequal halves, ragged ruled lists, big light sans heads over serif text */
+body{font-size:17px;line-height:1.62}
+h1,h2,h3{letter-spacing:-.018em}
+h1{font-weight:300;font-size:clamp(2.3rem,4.1vw,3.6rem);line-height:1.08;text-wrap:balance}
+h2{font-weight:300;font-size:clamp(1.9rem,3.3vw,2.85rem);line-height:1.12;text-wrap:balance}
+h3{font-weight:700;font-size:1.02rem;letter-spacing:0;line-height:1.35}
+p{text-wrap:pretty}
+.btn{font-family:var(--serif);font-size:.86rem;border-radius:2px}
+.nav-links a:not(.btn){font-family:var(--serif);font-size:.84rem}
+.site-nav img{width:auto;height:48px}
+.nav-links .btn .arw{font-size:0} .nav-links .btn .arw::after{content:"\2192";font-size:.86rem}
+.eyebrow{border:0;letter-spacing:.12em}
+.eyebrow::before{width:22px;height:2px;border-radius:0;background:var(--accent-ink)}
+.sec-dark .eyebrow{color:var(--accent-lt)} .sec-dark .eyebrow::before,.field .eyebrow::before{background:var(--accent-lt)}
+.fn{font-family:var(--mono);font-size:.64rem;line-height:0;margin-left:2px;white-space:nowrap}
+.fn a{display:inline-block;line-height:1.3;min-width:13px;text-align:center;padding:1px 3px;color:var(--accent-ink);text-decoration:underline;text-underline-offset:2px}
+.fn .sep{opacity:1}
+.sec-dark .fn a,.field .fn a,.stat .fn a{color:var(--accent-lt)}
+.note{font-size:.82rem;color:var(--text-mid);margin-top:12px}
+.btn-primary-light{background:var(--accent-lt);color:var(--deep)} .btn-primary-light:hover{background:#fff}
+.field .btn-primary-light{background:#fff;color:var(--brand)} .field .btn-primary-light:hover{background:var(--tint)}
+:root{--brand:#003d79}
+
+/* HERO: split-stat */
+.hero{padding:0}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);min-height:min(calc(100vh - 110px),780px)}
+.hero-copy{padding:clamp(36px,4.6vw,66px) clamp(28px,3.6vw,56px) 40px max(22px,calc(50vw - var(--wrap)/2));align-self:center}
+.hero-copy h1{max-width:17em}
+.hero .lead{margin-top:20px;max-width:56ch;font-size:1.12rem}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:38px;border-top:2px solid var(--brand)}
+.proof>div{padding:16px 18px 0 0}
+.proof>div+div{border-left:1px solid var(--line);padding-left:18px}
+.proof dt{font-family:var(--serif);font-weight:300;font-size:clamp(2rem,3vw,2.7rem);line-height:1;color:var(--brand);letter-spacing:-.02em}
+.proof dd{font-size:.84rem;line-height:1.45;color:var(--text-mid);margin-top:8px}
+.hero-mass{display:flex;flex-direction:column;min-width:0}
+.hero-photo{position:relative;flex:1;min-height:250px}
+.hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 50%}
+figcaption{font-family:var(--mono);font-size:.68rem;line-height:1.5;color:var(--text-mid)}
+.hero-photo figcaption,.half.map figcaption{position:absolute;left:0;right:0;bottom:0;padding:8px 22px;background:var(--paper);color:var(--text-mid)}
+.stat{background:var(--brand);color:#fff;padding:clamp(26px,3vw,40px) max(22px,calc(50vw - var(--wrap)/2)) clamp(28px,3.4vw,44px) clamp(24px,3vw,44px)}
+.stat-n{font-family:var(--serif);font-weight:300;font-size:clamp(4rem,9.4vw,8.4rem);line-height:.92;letter-spacing:-.045em;font-variant-numeric:lining-nums tabular-nums}
+.stat-n .about{display:block;font-size:1.05rem;letter-spacing:0;margin-bottom:10px;color:var(--accent-lt)}
+.stat-l{margin-top:16px;padding-top:14px;border-top:1px solid oklch(1 0 0 / .34);max-width:36ch;color:#eef3fa;font-size:1rem}
+
+/* split bands */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:0}
+.half{min-width:0;position:relative}
+.half.text,.half.field{display:flex;align-items:center;padding:clamp(48px,5vw,76px) clamp(28px,4vw,60px)}
+.half-in{width:100%;max-width:570px}
+.half.text:first-child,.half.field:first-child{padding-left:max(22px,calc(50vw - var(--wrap)/2))}
+.half.text:first-child .half-in,.half.field:first-child .half-in{margin-left:auto}
+.half.text:last-child,.half.field:last-child{padding-right:max(22px,calc(50vw - var(--wrap)/2))}
+.half h2{margin-bottom:20px}
+
+/* what we do */
+.half.product{display:flex;flex-direction:column;justify-content:center;background:#fff;padding:clamp(34px,4vw,56px) clamp(22px,3vw,44px) 40px max(22px,calc(50vw - var(--wrap)/2))}
+.shot img{display:block;width:100%;max-width:600px;height:auto;margin:0 auto}
+.shot figcaption{margin-top:14px}
+.half.product .mix{margin-top:28px;padding-top:18px;border-top:2px solid var(--brand)}
+.quote{font-style:italic;font-size:1.18rem;line-height:1.5;color:var(--ink)}
+.ruled{margin-top:22px;border-top:2px solid var(--brand)}
+.ruled>div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.ruled dt{font-family:var(--serif);font-weight:700;font-size:.9rem;line-height:1.4;color:var(--ink)}
+.ruled dd{font-size:.94rem;line-height:1.55}
+.mix{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 16px;margin-top:22px;font-size:.84rem;color:var(--text-mid)}
+.mix b{display:block;font-family:var(--serif);font-weight:300;font-size:1.9rem;line-height:1.15;color:var(--brand)}
+.mix small{grid-column:1/-1;font-family:var(--mono);font-size:.68rem}
+
+/* signature: 192 beams */
+.gk{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)}
+.half.draw{display:flex;align-items:center;justify-content:center;padding:36px 24px}
+.rig{width:100%;max-width:640px}
+.beams{width:100%;height:auto}
+.beams .rays path{fill:none;stroke:var(--accent-lt);stroke-width:.8;opacity:.62}
+.beams .srcs{fill:var(--accent-lt)}
+.beams .target{fill:#fff}
+.beams .halo{fill:var(--accent);opacity:.34;transform-origin:300px 300px}
+.beam-motif{animation:beam 4.8s linear infinite;animation-delay:calc(var(--i) * -.6s)}
+.halo-motif{animation:halo 2.4s var(--ease) infinite}
+@keyframes beam{0%,100%{opacity:.3}12%{opacity:1}34%{opacity:.34}}
+@keyframes halo{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
+.rig.paused [class*="motif"]{animation-play-state:paused}
+.rig figcaption{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:12px;color:oklch(0.82 0.02 254)}
+.beam-pause{min-height:44px;padding:8px 14px;background:transparent;color:#fff;border:1px solid oklch(1 0 0 / .4);border-radius:2px;font-family:var(--mono);font-size:.7rem;white-space:nowrap}
+.sec-dark .half-in>p{color:oklch(0.89 0.012 254);margin-bottom:14px}
+.n192{display:block;font-size:clamp(5.4rem,11vw,10rem);line-height:.86;letter-spacing:-.055em;margin-bottom:6px;color:#fff}
+.facts{list-style:none;margin-top:22px;border-top:2px solid var(--accent-lt)}
+.facts li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line-d);font-size:.93rem;line-height:1.5}
+.facts span{min-width:0}
+.facts b{font-family:var(--serif);font-weight:300;font-size:1.7rem;line-height:1;color:#fff;white-space:nowrap}
+
+/* sites */
+.sites{grid-template-columns:minmax(0,.98fr) minmax(0,1.02fr)}
+.sites h3{display:flex;align-items:center;gap:10px;margin-top:8px}
+.key{width:13px;height:13px;border-radius:50%;flex:none;display:inline-block}
+.key.own{background:var(--brand)} .key.lease{border:3px solid var(--brand)}
+.ruled.tight{margin:10px 0 22px}
+.ruled.tight>div{padding:10px 0}
+.hosp{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px;margin-top:10px;border-top:2px solid var(--brand)}
+.hosp li{padding:9px 0;border-bottom:1px solid var(--line);font-family:var(--serif);font-size:.86rem;font-weight:600;line-height:1.35;color:var(--ink)}
+.hosp span,.partners span{display:block;font-family:var(--sans);font-weight:400;font-size:.82rem;color:var(--text-mid)}
+.half.map{background:#f6f9fd;display:flex;align-items:center;justify-content:center;padding:30px 30px 54px}
+.half.map img{width:100%;height:auto;max-height:1100px}
+.half.map figcaption{background:transparent}
+
+/* results */
+.results{padding:clamp(52px,5.4vw,80px) 0}
+.res-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,72px);margin-bottom:34px;align-items:stretch}
+.res-copy h2{margin-bottom:18px}
+.res-copy p{margin-bottom:14px}
+.res-copy .lead{font-size:1.12rem;color:var(--text)}
+.results blockquote{margin-top:22px;border-top:2px solid var(--brand);padding-top:16px}
+.results blockquote p{font-style:italic;font-size:1.14rem;line-height:1.5;color:var(--ink)}
+.results blockquote p.by{font-style:normal;margin:8px 0 0;color:var(--text-mid);font-size:.84rem}
+.chart{display:flex;flex-direction:column;background:var(--card);border-top:2px solid var(--brand);padding:18px 22px 16px}
+.chart figcaption{font-size:.76rem;color:var(--ink)}
+.bars{flex:1;list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;min-height:300px;margin-top:14px}
+.bars li{display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;text-align:center}
+.bars b{font-family:var(--serif);font-weight:600;font-size:.92rem;color:var(--ink);margin-bottom:6px}
+.bars i{display:block;height:calc(var(--h) * 300px);background:oklch(0.62 0.09 254)}
+.bars li.new i{background:var(--brand)}
+.bars span{font-family:var(--mono);font-size:.76rem;color:var(--text-mid);padding-top:8px;border-top:1px solid var(--line)}
+.results .table-scroll{border-radius:2px;background:var(--card)}
+table.fin tbody tr:last-child th{border-bottom:none}
+table.fin th[scope="row"]{font-weight:600;color:var(--ink)}
+.results table.fin th,.results table.fin td{padding:11px 18px}
+.results table.fin td.num,.results table.fin thead th.num{text-align:right;white-space:nowrap}
+details.full{margin-top:22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+details.full summary{cursor:pointer;min-height:48px;display:flex;align-items:center;gap:10px;font-weight:600;color:var(--accent-ink)}
+details.full summary::before{content:'+';font-family:var(--mono);font-size:1.1rem}
+details.full[open] summary::before{content:'\2212'}
+details.full .table-scroll{margin-bottom:14px}
+.bs{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.bs li{border-top:2px solid var(--brand);padding-top:10px;display:flex;flex-direction:column;font-size:.86rem;line-height:1.4}
+.bs b{font-family:var(--serif);font-weight:300;font-size:1.9rem;color:var(--brand);margin:6px 0 2px}
+.bs em{color:var(--text-mid);font-size:.8rem}
+details.full>.note{margin-bottom:16px}
+
+/* growth: full-bleed photo, then heading plus five milestones in a six-cell grid */
+.growth{padding:0 0 clamp(52px,5.4vw,76px)}
+.wide{position:relative;height:clamp(320px,36vw,500px);margin-bottom:clamp(36px,4vw,56px)}
+.wide img{width:100%;height:100%;object-fit:cover;object-position:56% 55%}
+.wide figcaption{position:absolute;right:0;bottom:0;padding:8px 22px;background:var(--paper)}
+.grow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px}
+.grow h2{font-size:clamp(1.8rem,2.8vw,2.3rem)}
+.steps{display:contents;list-style:none}
+.steps li{list-style:none;padding:16px 0 22px;border-top:2px solid var(--brand)}
+.grow-head{padding:14px 0 22px}
+.steps b{display:block;font-family:var(--serif);font-weight:700;font-size:.95rem;color:var(--brand)}
+.steps p{margin-top:6px;font-size:.95rem;line-height:1.55}
+
+/* leadership */
+.lead-sec{grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr)}
+.half.field{background:var(--brand);color:#fff;align-items:flex-start}
+.half.field h2,.half.field h3{color:#fff}
+.half.field .eyebrow{color:var(--accent-lt)}
+.half.field p{color:#eef3fa}
+.half.field h3{margin:30px 0 6px}
+.partners{list-style:none;border-top:2px solid var(--accent-lt)}
+.partners li{padding:12px 0;border-bottom:1px solid oklch(1 0 0 / .24);font-family:var(--serif);font-weight:600;font-size:1.02rem}
+.half.field .partners span{color:#d8e3f2}
+.lead-sec .half.text .half-in{max-width:700px}
+.lead-sec h3{margin:0 0 8px}
+.people{border-top:2px solid var(--brand);margin-bottom:26px}
+.people>div{display:grid;grid-template-columns:210px minmax(0,1fr);gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}
+.people dt{font-family:var(--serif);font-weight:700;font-size:.9rem;color:var(--ink);line-height:1.45}
+.people dd{font-size:.92rem;line-height:1.5}
+.own{font-size:.95rem}
+
+/* investors */
+.inv{grid-template-columns:minmax(0,1.14fr) minmax(0,.86fr)}
+.inv .half.text .half-in{max-width:640px}
+.news{list-style:none;border-top:2px solid var(--brand)}
+.news li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;padding:11px 0;border-bottom:1px solid var(--line);align-items:center}
+.news time{font-family:var(--mono);font-size:.74rem;color:var(--text-mid)}
+.news a{min-height:44px;display:flex;align-items:center;font-size:.96rem;line-height:1.45;color:var(--ink);text-decoration:underline;text-decoration-color:var(--tint-2);text-underline-offset:3px}
+.news a:hover{color:var(--accent-ink);text-decoration-color:var(--accent-ink)}
+.more{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:14px}
+.more a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent-ink);text-decoration:underline;text-underline-offset:3px;font-size:.92rem}
+.big-ticker{font-family:var(--serif);font-weight:300;font-size:clamp(3.6rem,7vw,6rem);line-height:1;letter-spacing:-.03em;color:#fff}
+.half.field .big-ticker span{display:block;font-family:var(--mono);font-size:.82rem;letter-spacing:.08em;margin-top:8px;color:var(--accent-lt)}
+.contact p a{color:#fff;text-decoration:underline;text-underline-offset:3px;display:inline-block;min-height:28px}
+.contact h3{margin:26px 0 6px}
+
+/* footer */
+.src-h{font-family:var(--serif);font-weight:600;font-size:1rem;color:#fff;margin-bottom:12px}
+ol.sources{padding-left:20px;columns:2;column-gap:44px;font-size:.8rem;line-height:1.55;color:oklch(0.8 0.015 254)}
+ol.sources li{break-inside:avoid;margin-bottom:8px}
+ol.sources a{text-decoration:underline;text-underline-offset:2px}
+ol.sources a.back{text-decoration:none;padding:0 6px;color:var(--accent-lt)}
+.foot-links{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:12px;font-size:.88rem;color:#fff}
+.foot-links a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+
+@media (min-width:901px){
+  .results table.q{table-layout:fixed}
+  .results table.q th.num,.results table.q thead th.num,.results table.q td.num{text-align:center}
+}
+@media (max-width:1100px) and (min-width:901px){
+  .nav-links{gap:15px}
+}
+@media (max-width:900px){
+  .hero-grid,.split,.gk,.sites,.lead-sec,.inv,.res-grid{grid-template-columns:minmax(0,1fr)}
+  .hero-grid{min-height:0}
+  .hero-copy{padding:34px 22px 34px}
+  .hero-photo{flex:none;aspect-ratio:3/2;min-height:0}
+  .stat{padding:28px 22px 32px}
+  .half.text,.half.field,.half.text:first-child,.half.field:first-child,.half.text:last-child,.half.field:last-child{padding:44px 22px}
+  .half.text:first-child .half-in,.half.field:first-child .half-in{margin-left:0}
+  .half-in,.lead-sec .half.text .half-in,.inv .half.text .half-in{max-width:640px}
+  .grow{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 24px}
+  .wide{height:auto;aspect-ratio:3/2}
+  .wide figcaption{left:0}
+  .half.map{order:-1;padding:22px 22px 48px}
+  .half.map img{max-height:none;max-width:560px}
+  .half.product{padding:28px 22px 34px}
+  .half.draw{padding:30px 16px 8px}
+  .bs{grid-template-columns:minmax(0,1fr)}
+  ol.sources{columns:1}
+}
+@media (max-width:600px){
+  .proof{grid-template-columns:minmax(0,1fr)}
+  .proof>div,.proof>div+div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;align-items:center;padding:12px 0;border-left:0;border-bottom:1px solid var(--line)}
+  .proof dt{font-size:1.9rem}
+  .proof dd{margin:0;font-size:.88rem}
+  .ruled>div,.people>div,.news li{grid-template-columns:minmax(0,1fr);gap:4px}
+  .hosp{grid-template-columns:minmax(0,1fr)}
+  .facts li{grid-template-columns:86px minmax(0,1fr);gap:12px}
+  .mix{grid-template-columns:repeat(3,minmax(0,1fr));font-size:.88rem}
+  .mix b{font-size:1.5rem}
+  .bars{gap:6px}
+  .bars b{font-size:.88rem}
+  .results .chart{padding:16px 12px}
+  .results table.q{min-width:0}
+  .results table.q th,.results table.q td{padding:10px 6px;font-size:.875rem}
+  .results table.q th[scope="row"],.results table.q thead th:first-child{padding-left:10px}
+  .results table.q thead th{font-size:.875rem}
+  .grow{grid-template-columns:minmax(0,1fr)}
+  figcaption,.chart figcaption,.note,.results blockquote p.by,.mix small,.bs em,.news time,table.fin caption,.beam-pause{font-size:.875rem}
+  .eyebrow{font-size:.875rem;letter-spacing:.08em}
+  .contact p a{display:inline-flex;align-items:center;min-height:44px}
+  .hosp span,.partners span,.news a,.fls,.market-note{font-size:.875rem}
+  ol.sources{font-size:.875rem}
+  .btn{width:auto}
+}
+/* mc:surface */
+/* Surface system derived from the signature: beams converging (rings on the dark stock) on a treatment
+   planning sheet (blind ruling on tinted stock, gutter trim lines on white). Washes first, ink last. */
+.hero{background-color:var(--paper);background-image:
+  linear-gradient(to bottom,var(--tint) 0,var(--paper) 180px),
+  linear-gradient(var(--sheet-edge),var(--sheet-edge));
+  background-size:100% 100%,1px 100%;background-position:0 0,11px 0;background-repeat:no-repeat}
+.sec-white{background-color:var(--paper);background-image:
+  linear-gradient(to bottom,var(--tint) 0,var(--paper) 230px),
+  linear-gradient(var(--sheet-edge),var(--sheet-edge)),
+  linear-gradient(var(--sheet-edge),var(--sheet-edge));
+  background-size:100% 100%,1px 100%,1px 100%;background-position:0 0,11px 0,calc(100% - 11px) 0;background-repeat:no-repeat}
+.sec-tint{background-color:var(--tint);background-image:
+  repeating-linear-gradient(to bottom,transparent 0 94px,var(--blind-k) 94px 95px),
+  repeating-linear-gradient(to bottom,transparent 0 18px,var(--blind) 18px 19px)}
+.sec-dark{background-color:var(--deep);background-image:
+  radial-gradient(circle at 27% 50%,oklch(0.42 0.11 254 / .42) 0,transparent 46%),
+  repeating-radial-gradient(circle at 27% 50%,transparent 0 46px,var(--sheet-neg) 46px 47px),
+  linear-gradient(to right,transparent 0,transparent 55%,oklch(0.16 0.04 256 / .7) 100%)}
+.stat,.half.field{background-color:var(--brand);background-image:
+  repeating-radial-gradient(circle at 100% 0,transparent 0 46px,oklch(1 0 0 / .055) 46px 47px)}
+.half.map{background-image:linear-gradient(to bottom,var(--tint) 0,transparent 240px)}
+footer{background-color:var(--deep);background-image:
+  radial-gradient(120% 70% at 0 0,oklch(0.36 0.1 254 / .35),transparent 60%),
+  repeating-linear-gradient(to bottom,transparent 0 94px,var(--sheet-neg) 94px 95px)}
+.table-scroll{background:var(--card)}
+@media print{.hero,.sec-white,.sec-tint,.sec-dark,.half.map,footer{background-image:none}
+  .stat,.half.field{background-image:none;background-color:#fff;color:#000} .stat *,.half.field *{color:#000!important}}
+@media (forced-colors:active){.stat,.half.field{border:1px solid CanvasText}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="concept-note">Independent design concept. Not affiliated with American Shared Hospital Services. Official investor relations: <a href="https://www.ashs.com/investors/" target="_blank" rel="noopener">ashs.com/investors</a></div>
+
+<header class="site-nav">
+  <div class="wrap nav-inner">
+    <a class="nav-brand" href="#hero"><span class="nav-logo"><img src="img/logo.png" alt="ASHS, American Shared Hospital Services" width="120" height="116"></span><span class="nav-tick">NYSE American: AMS</span></a>
+    <nav aria-label="Primary">
+      <button class="nav-burger" id="nav-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#what">What we do</a></li>
+        <li><a href="#gammaknife">Gamma Knife</a></li>
+        <li><a href="#sites">Sites</a></li>
+        <li><a href="#results">Results</a></li>
+        <li><a href="#investors">Investors</a></li>
+        <li><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0000744825&amp;type=&amp;dateb=&amp;owner=include&amp;count=40" target="_blank" rel="noopener">SEC filings</a></li>
+        <li><a class="btn btn-primary" href="https://www.ashs.com/wp-content/uploads/2026/04/ASHS2025.pdf?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=americansharedhospitalservices-ir-2026-12&amp;utm_content=nav" target="_blank" rel="noopener">Annual report <span class="arw" aria-hidden="true">-&gt;</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<section id="hero" class="hero" aria-labelledby="h1">
+<div class="hero-grid">
+  <div class="hero-copy">
+    <p class="eyebrow">NYSE American: AMS</p>
+    <h1 id="h1">Turnkey radiation therapy technology for cancer centers in the Americas</h1>
+    <p class="lead">American Shared Hospital Services places Gamma Knife and proton beam systems with hospital partners, and treats patients at its own centers in Rhode Island, Peru, Ecuador and Mexico.<sup class="fn"><a href="#fn-1" id="fr-1">1</a></sup></p>
+    <div class="cta"><a class="btn btn-primary" href="https://www.ashs.com/wp-content/uploads/2026/04/ASHS2025.pdf?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=americansharedhospitalservices-ir-2026-12&amp;utm_content=annual-report" target="_blank" rel="noopener">Read the 2025 Annual Report <span class="arw">&rarr;</span></a> <a class="btn btn-ghost" href="https://www.sec.gov/Archives/edgar/data/744825/000143774926036445/ex_1043572.htm" target="_blank" rel="noopener">Explore Quarterly Results</a></div>
+    <dl class="proof">
+      <div><dt>+14%</dt><dd>Revenue, nine months to September 30, 2026, against the same nine months of 2025<sup class="fn"><a href="#fn-2" id="fr-2">2</a></sup></dd></div>
+      <div><dt>+27%</dt><dd>Direct Patient Services revenue, same nine months, to $13.5 million<sup class="fn"><a href="#fn-2">2</a></sup></dd></div>
+      <div><dt>$5.8M</dt><dd>Cash from operating activities, same nine months, against $3.8 million<sup class="fn"><a href="#fn-2">2</a></sup></dd></div>
+    </dl>
+  </div>
+  <div class="hero-mass">
+    <figure class="hero-photo"><img src="img/elekta-esprit-clinicians.jpg" alt="Two clinicians prepare a patient on an Elekta Gamma Knife Esprit system" width="1300" height="500"><figcaption>Elekta Gamma Knife Esprit &middot; image as published on ashs.com</figcaption></figure>
+    <div class="stat">
+      <p class="stat-n"><span class="about">About</span>49,400</p>
+      <p class="stat-l">Gamma Knife procedures performed on the company&rsquo;s units from September 1991 through December 31, 2025<sup class="fn"><a href="#fn-1">1</a></sup></p>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="what" class="split sec-tint" aria-labelledby="h-what">
+  <div class="half product">
+  <figure class="shot"><img src="img/elekta-versa-hd.jpg" alt="Elekta Versa HD linear accelerator with treatment couch" width="520" height="465"><figcaption>Elekta Versa HD, the accelerator model at the Puebla center &middot; image as published on ashs.com<sup class="fn"><a href="#fn-1">1</a></sup></figcaption></figure>
+    <p class="mix"><span><b>$11.5M</b> linear accelerator</span><span><b>$9.2M</b> Gamma Knife</span><span><b>$7.4M</b> proton beam</span><small>2025 revenue by technology<sup class="fn"><a href="#fn-3" id="fr-3">3</a></sup></small></p>
+  </div>
+  <div class="half text"><div class="half-in reveal">
+    <p class="eyebrow">What we do</p>
+    <h2 id="h-what">Making the best healthcare technology accessible</h2>
+    <p class="quote">&ldquo;We invest the capital required to help our hospital partners obtain the tools they need to create successful programs and outcomes.&rdquo;<sup class="fn"><a href="#fn-4" id="fr-4">4</a></sup></p>
+    <dl class="ruled">
+      <div><dt>Medical equipment leasing</dt><dd>Gamma Knife and proton beam systems at eight U.S. hospitals, on fee-per-use or revenue sharing contracts that typically run ten years. The company typically provides the equipment plus planning, installation, reimbursement and marketing support.<sup class="fn"><a href="#fn-1">1</a></sup></dd></div>
+      <div><dt>Direct patient services</dt><dd>The company&rsquo;s own facilities in Rhode Island, Peru, Ecuador and Mexico. This segment brought in $15.5 million of $28.1 million revenue in 2025, or 55% (calculated).<sup class="fn"><a href="#fn-1">1</a></sup></dd></div>
+      <div><dt>Alongside the capital</dt><dd>Feasibility studies and reimbursement analysis, facilities planning, installation, start-up and operations support, marketing, education and upgrades.<sup class="fn"><a href="#fn-4">4</a></sup></dd></div>
+    </dl>
+  </div></div>
+</section>
+
+<section id="gammaknife" class="split sec-dark gk" aria-labelledby="h-gk">
+  <div class="half draw">
+    <figure class="rig" id="beam-rig"><svg class="beams" viewBox="0 0 600 600" role="img" aria-label="Schematic of Gamma Knife radiosurgery: many narrow beams from a ring of sources converging on a single target."><g class="rays"><path class="beam-motif" style="--i:0" d="M582.0 300.0L314.0 300.0M564.7 370.9L313.5 303.6M528.6 432.0L312.1 307.0M499.4 499.4L309.9 309.9M437.0 537.3L307.0 312.1M368.3 555.0L303.6 313.5M300.0 582.0L300.0 314.0M229.1 564.7L296.4 313.5M168.0 528.6L293.0 312.1M100.6 499.4L290.1 309.9M62.7 437.0L287.9 307.0M45.0 368.3L286.5 303.6M18.0 300.0L286.0 300.0M35.3 229.1L286.5 296.4M71.4 168.0L287.9 293.0M100.6 100.6L290.1 290.1M163.0 62.7L293.0 287.9M231.7 45.0L296.4 286.5M300.0 18.0L300.0 286.0M370.9 35.3L303.6 286.5M432.0 71.4L307.0 287.9M499.4 100.6L309.9 290.1M537.3 163.0L312.1 293.0M555.0 231.7L313.5 296.4"/><path class="beam-motif" style="--i:1" d="M563.9 308.6L314.0 300.5M569.9 381.9L313.4 304.1M532.7 444.7L311.9 307.4M480.5 492.7L309.6 310.2M432.9 548.7L306.6 312.3M362.2 566.8L303.2 313.6M291.4 563.9L299.5 314.0M218.1 569.9L295.9 313.4M155.3 532.7L292.6 311.9M107.3 480.5L289.8 309.6M51.3 432.9L287.7 306.6M33.2 362.2L286.4 303.2M36.1 291.4L286.0 299.5M30.1 218.1L286.6 295.9M67.3 155.3L288.1 292.6M119.5 107.3L290.4 289.8M167.1 51.3L293.4 287.7M237.8 33.2L296.8 286.4M308.6 36.1L300.5 286.0M381.9 30.1L304.1 286.6M444.7 67.3L307.4 288.1M492.7 119.5L310.2 290.4M548.7 167.1L312.3 293.4M566.8 237.8L313.6 296.8"/><path class="beam-motif" style="--i:2" d="M573.4 317.9L314.0 300.9M550.0 384.9L313.3 304.5M534.5 456.7L311.6 307.8M480.7 506.0L309.2 310.5M416.8 536.8L306.2 312.6M355.0 576.6L302.7 313.7M282.1 573.4L299.1 314.0M215.1 550.0L295.5 313.3M143.3 534.5L292.2 311.6M94.0 480.7L289.5 309.2M63.2 416.8L287.4 306.2M23.4 355.0L286.3 302.7M26.6 282.1L286.0 299.1M50.0 215.1L286.7 295.5M65.5 143.3L288.4 292.2M119.3 94.0L290.8 289.5M183.2 63.2L293.8 287.4M245.0 23.4L297.3 286.3M317.9 26.6L300.9 286.0M384.9 50.0L304.5 286.7M456.7 65.5L307.8 288.4M506.0 119.3L310.5 290.8M536.8 183.2L312.6 293.8M576.6 245.0L313.7 297.3"/><path class="beam-motif" style="--i:3" d="M580.6 327.6L313.9 301.4M556.4 396.5L313.1 304.9M514.6 453.8L311.4 308.2M478.9 518.0L308.9 310.8M413.1 549.6L305.8 312.8M343.0 560.5L302.3 313.8M272.4 580.6L298.6 313.9M203.5 556.4L295.1 313.1M146.2 514.6L291.8 311.4M82.0 478.9L289.2 308.9M50.4 413.1L287.2 305.8M39.5 343.0L286.2 302.3M19.4 272.4L286.1 298.6M43.6 203.5L286.9 295.1M85.4 146.2L288.6 291.8M121.1 82.0L291.1 289.2M186.9 50.4L294.2 287.2M257.0 39.5L297.7 286.2M327.6 19.4L301.4 286.1M396.5 43.6L304.9 286.9M453.8 85.4L308.2 288.6M518.0 121.1L310.8 291.1M549.6 186.9L312.8 294.2M560.5 257.0L313.8 297.7"/><path class="beam-motif" style="--i:4" d="M561.7 334.5L313.9 301.8M560.5 407.9L312.9 305.4M517.4 466.8L311.1 308.5M460.7 509.4L308.5 311.1M407.9 560.5L305.4 312.9M335.8 571.7L301.8 313.9M265.5 561.7L298.2 313.9M192.1 560.5L294.6 312.9M133.2 517.4L291.5 311.1M90.6 460.7L288.9 308.5M39.5 407.9L287.1 305.4M28.3 335.8L286.1 301.8M38.3 265.5L286.1 298.2M39.5 192.1L287.1 294.6M82.6 133.2L288.9 291.5M139.3 90.6L291.5 288.9M192.1 39.5L294.6 287.1M264.2 28.3L298.2 286.1M334.5 38.3L301.8 286.1M407.9 39.5L305.4 287.1M466.8 82.6L308.5 288.9M509.4 139.3L311.1 291.5M560.5 192.1L312.9 294.6M571.7 264.2L313.9 298.2"/><path class="beam-motif" style="--i:5" d="M570.3 344.6L313.8 302.3M540.5 409.0L312.8 305.8M518.0 478.9L310.8 308.9M459.6 522.7L308.2 311.4M393.0 547.1L304.9 313.1M327.6 580.6L301.4 313.9M255.4 570.3L297.7 313.8M191.0 540.5L294.2 312.8M121.1 518.0L291.1 310.8M77.3 459.6L288.6 308.2M52.9 393.0L286.9 304.9M19.4 327.6L286.1 301.4M29.7 255.4L286.2 297.7M59.5 191.0L287.2 294.2M82.0 121.1L289.2 291.1M140.4 77.3L291.8 288.6M207.0 52.9L295.1 286.9M272.4 19.4L298.6 286.1M344.6 29.7L302.3 286.2M409.0 59.5L305.8 287.2M478.9 82.0L308.9 289.2M522.7 140.4L311.4 291.8M547.1 207.0L313.1 295.1M580.6 272.4L313.9 298.6"/><path class="beam-motif" style="--i:6" d="M576.6 355.0L313.7 302.7M545.7 421.2L312.6 306.2M498.5 474.1L310.5 309.2M456.7 534.5L307.8 311.6M388.1 559.5L304.5 313.3M317.3 563.4L300.9 314.0M245.0 576.6L297.3 313.7M178.8 545.7L293.8 312.6M125.9 498.5L290.8 310.5M65.5 456.7L288.4 307.8M40.5 388.1L286.7 304.5M36.6 317.3L286.0 300.9M23.4 245.0L286.3 297.3M54.3 178.8L287.4 293.8M101.5 125.9L289.5 290.8M143.3 65.5L292.2 288.4M211.9 40.5L295.5 286.7M282.7 36.6L299.1 286.0M355.0 23.4L302.7 286.3M421.2 54.3L306.2 287.4M474.1 101.5L309.2 289.5M534.5 143.3L311.6 292.2M559.5 211.9L313.3 295.5M563.4 282.7L314.0 299.1"/><path class="beam-motif" style="--i:7" d="M557.1 359.9L313.6 303.2M548.7 432.9L312.3 306.6M500.0 487.3L310.2 309.6M439.4 524.2L307.4 311.9M381.9 569.9L304.1 313.4M309.0 573.9L300.5 314.0M240.1 557.1L296.8 313.6M167.1 548.7L293.4 312.3M112.7 500.0L290.4 310.2M75.8 439.4L288.1 307.4M30.1 381.9L286.6 304.1M26.1 309.0L286.0 300.5M42.9 240.1L286.4 296.8M51.3 167.1L287.7 293.4M100.0 112.7L289.8 290.4M160.6 75.8L292.6 288.1M218.1 30.1L295.9 286.6M291.0 26.1L299.5 286.0M359.9 42.9L303.2 286.4M432.9 51.3L306.6 287.7M487.3 100.0L309.6 289.8M524.2 160.6L311.9 292.6M569.9 218.1L313.4 295.9M573.9 291.0L314.0 299.5"/></g><g class="srcs"><circle cx="592.0" cy="300.0" r="2.3"/><circle cx="591.8" cy="309.6" r="2.3"/><circle cx="591.4" cy="319.1" r="2.3"/><circle cx="590.6" cy="328.6" r="2.3"/><circle cx="589.5" cy="338.1" r="2.3"/><circle cx="588.1" cy="347.6" r="2.3"/><circle cx="586.4" cy="357.0" r="2.3"/><circle cx="584.4" cy="366.3" r="2.3"/><circle cx="582.1" cy="375.6" r="2.3"/><circle cx="579.4" cy="384.8" r="2.3"/><circle cx="576.5" cy="393.9" r="2.3"/><circle cx="573.3" cy="402.9" r="2.3"/><circle cx="569.8" cy="411.7" r="2.3"/><circle cx="566.0" cy="420.5" r="2.3"/><circle cx="561.9" cy="429.1" r="2.3"/><circle cx="557.5" cy="437.6" r="2.3"/><circle cx="552.9" cy="446.0" r="2.3"/><circle cx="548.0" cy="454.2" r="2.3"/><circle cx="542.8" cy="462.2" r="2.3"/><circle cx="537.4" cy="470.1" r="2.3"/><circle cx="531.7" cy="477.8" r="2.3"/><circle cx="525.7" cy="485.2" r="2.3"/><circle cx="519.5" cy="492.5" r="2.3"/><circle cx="513.1" cy="499.6" r="2.3"/><circle cx="506.5" cy="506.5" r="2.3"/><circle cx="499.6" cy="513.1" r="2.3"/><circle cx="492.5" cy="519.5" r="2.3"/><circle cx="485.2" cy="525.7" r="2.3"/><circle cx="477.8" cy="531.7" r="2.3"/><circle cx="470.1" cy="537.4" r="2.3"/><circle cx="462.2" cy="542.8" r="2.3"/><circle cx="454.2" cy="548.0" r="2.3"/><circle cx="446.0" cy="552.9" r="2.3"/><circle cx="437.6" cy="557.5" r="2.3"/><circle cx="429.1" cy="561.9" r="2.3"/><circle cx="420.5" cy="566.0" r="2.3"/><circle cx="411.7" cy="569.8" r="2.3"/><circle cx="402.9" cy="573.3" r="2.3"/><circle cx="393.9" cy="576.5" r="2.3"/><circle cx="384.8" cy="579.4" r="2.3"/><circle cx="375.6" cy="582.1" r="2.3"/><circle cx="366.3" cy="584.4" r="2.3"/><circle cx="357.0" cy="586.4" r="2.3"/><circle cx="347.6" cy="588.1" r="2.3"/><circle cx="338.1" cy="589.5" r="2.3"/><circle cx="328.6" cy="590.6" r="2.3"/><circle cx="319.1" cy="591.4" r="2.3"/><circle cx="309.6" cy="591.8" r="2.3"/><circle cx="300.0" cy="592.0" r="2.3"/><circle cx="290.4" cy="591.8" r="2.3"/><circle cx="280.9" cy="591.4" r="2.3"/><circle cx="271.4" cy="590.6" r="2.3"/><circle cx="261.9" cy="589.5" r="2.3"/><circle cx="252.4" cy="588.1" r="2.3"/><circle cx="243.0" cy="586.4" r="2.3"/><circle cx="233.7" cy="584.4" r="2.3"/><circle cx="224.4" cy="582.1" r="2.3"/><circle cx="215.2" cy="579.4" r="2.3"/><circle cx="206.1" cy="576.5" r="2.3"/><circle cx="197.1" cy="573.3" r="2.3"/><circle cx="188.3" cy="569.8" r="2.3"/><circle cx="179.5" cy="566.0" r="2.3"/><circle cx="170.9" cy="561.9" r="2.3"/><circle cx="162.4" cy="557.5" r="2.3"/><circle cx="154.0" cy="552.9" r="2.3"/><circle cx="145.8" cy="548.0" r="2.3"/><circle cx="137.8" cy="542.8" r="2.3"/><circle cx="129.9" cy="537.4" r="2.3"/><circle cx="122.2" cy="531.7" r="2.3"/><circle cx="114.8" cy="525.7" r="2.3"/><circle cx="107.5" cy="519.5" r="2.3"/><circle cx="100.4" cy="513.1" r="2.3"/><circle cx="93.5" cy="506.5" r="2.3"/><circle cx="86.9" cy="499.6" r="2.3"/><circle cx="80.5" cy="492.5" r="2.3"/><circle cx="74.3" cy="485.2" r="2.3"/><circle cx="68.3" cy="477.8" r="2.3"/><circle cx="62.6" cy="470.1" r="2.3"/><circle cx="57.2" cy="462.2" r="2.3"/><circle cx="52.0" cy="454.2" r="2.3"/><circle cx="47.1" cy="446.0" r="2.3"/><circle cx="42.5" cy="437.6" r="2.3"/><circle cx="38.1" cy="429.1" r="2.3"/><circle cx="34.0" cy="420.5" r="2.3"/><circle cx="30.2" cy="411.7" r="2.3"/><circle cx="26.7" cy="402.9" r="2.3"/><circle cx="23.5" cy="393.9" r="2.3"/><circle cx="20.6" cy="384.8" r="2.3"/><circle cx="17.9" cy="375.6" r="2.3"/><circle cx="15.6" cy="366.3" r="2.3"/><circle cx="13.6" cy="357.0" r="2.3"/><circle cx="11.9" cy="347.6" r="2.3"/><circle cx="10.5" cy="338.1" r="2.3"/><circle cx="9.4" cy="328.6" r="2.3"/><circle cx="8.6" cy="319.1" r="2.3"/><circle cx="8.2" cy="309.6" r="2.3"/><circle cx="8.0" cy="300.0" r="2.3"/><circle cx="8.2" cy="290.4" r="2.3"/><circle cx="8.6" cy="280.9" r="2.3"/><circle cx="9.4" cy="271.4" r="2.3"/><circle cx="10.5" cy="261.9" r="2.3"/><circle cx="11.9" cy="252.4" r="2.3"/><circle cx="13.6" cy="243.0" r="2.3"/><circle cx="15.6" cy="233.7" r="2.3"/><circle cx="17.9" cy="224.4" r="2.3"/><circle cx="20.6" cy="215.2" r="2.3"/><circle cx="23.5" cy="206.1" r="2.3"/><circle cx="26.7" cy="197.1" r="2.3"/><circle cx="30.2" cy="188.3" r="2.3"/><circle cx="34.0" cy="179.5" r="2.3"/><circle cx="38.1" cy="170.9" r="2.3"/><circle cx="42.5" cy="162.4" r="2.3"/><circle cx="47.1" cy="154.0" r="2.3"/><circle cx="52.0" cy="145.8" r="2.3"/><circle cx="57.2" cy="137.8" r="2.3"/><circle cx="62.6" cy="129.9" r="2.3"/><circle cx="68.3" cy="122.2" r="2.3"/><circle cx="74.3" cy="114.8" r="2.3"/><circle cx="80.5" cy="107.5" r="2.3"/><circle cx="86.9" cy="100.4" r="2.3"/><circle cx="93.5" cy="93.5" r="2.3"/><circle cx="100.4" cy="86.9" r="2.3"/><circle cx="107.5" cy="80.5" r="2.3"/><circle cx="114.8" cy="74.3" r="2.3"/><circle cx="122.2" cy="68.3" r="2.3"/><circle cx="129.9" cy="62.6" r="2.3"/><circle cx="137.8" cy="57.2" r="2.3"/><circle cx="145.8" cy="52.0" r="2.3"/><circle cx="154.0" cy="47.1" r="2.3"/><circle cx="162.4" cy="42.5" r="2.3"/><circle cx="170.9" cy="38.1" r="2.3"/><circle cx="179.5" cy="34.0" r="2.3"/><circle cx="188.3" cy="30.2" r="2.3"/><circle cx="197.1" cy="26.7" r="2.3"/><circle cx="206.1" cy="23.5" r="2.3"/><circle cx="215.2" cy="20.6" r="2.3"/><circle cx="224.4" cy="17.9" r="2.3"/><circle cx="233.7" cy="15.6" r="2.3"/><circle cx="243.0" cy="13.6" r="2.3"/><circle cx="252.4" cy="11.9" r="2.3"/><circle cx="261.9" cy="10.5" r="2.3"/><circle cx="271.4" cy="9.4" r="2.3"/><circle cx="280.9" cy="8.6" r="2.3"/><circle cx="290.4" cy="8.2" r="2.3"/><circle cx="300.0" cy="8.0" r="2.3"/><circle cx="309.6" cy="8.2" r="2.3"/><circle cx="319.1" cy="8.6" r="2.3"/><circle cx="328.6" cy="9.4" r="2.3"/><circle cx="338.1" cy="10.5" r="2.3"/><circle cx="347.6" cy="11.9" r="2.3"/><circle cx="357.0" cy="13.6" r="2.3"/><circle cx="366.3" cy="15.6" r="2.3"/><circle cx="375.6" cy="17.9" r="2.3"/><circle cx="384.8" cy="20.6" r="2.3"/><circle cx="393.9" cy="23.5" r="2.3"/><circle cx="402.9" cy="26.7" r="2.3"/><circle cx="411.7" cy="30.2" r="2.3"/><circle cx="420.5" cy="34.0" r="2.3"/><circle cx="429.1" cy="38.1" r="2.3"/><circle cx="437.6" cy="42.5" r="2.3"/><circle cx="446.0" cy="47.1" r="2.3"/><circle cx="454.2" cy="52.0" r="2.3"/><circle cx="462.2" cy="57.2" r="2.3"/><circle cx="470.1" cy="62.6" r="2.3"/><circle cx="477.8" cy="68.3" r="2.3"/><circle cx="485.2" cy="74.3" r="2.3"/><circle cx="492.5" cy="80.5" r="2.3"/><circle cx="499.6" cy="86.9" r="2.3"/><circle cx="506.5" cy="93.5" r="2.3"/><circle cx="513.1" cy="100.4" r="2.3"/><circle cx="519.5" cy="107.5" r="2.3"/><circle cx="525.7" cy="114.8" r="2.3"/><circle cx="531.7" cy="122.2" r="2.3"/><circle cx="537.4" cy="129.9" r="2.3"/><circle cx="542.8" cy="137.8" r="2.3"/><circle cx="548.0" cy="145.8" r="2.3"/><circle cx="552.9" cy="154.0" r="2.3"/><circle cx="557.5" cy="162.4" r="2.3"/><circle cx="561.9" cy="170.9" r="2.3"/><circle cx="566.0" cy="179.5" r="2.3"/><circle cx="569.8" cy="188.3" r="2.3"/><circle cx="573.3" cy="197.1" r="2.3"/><circle cx="576.5" cy="206.1" r="2.3"/><circle cx="579.4" cy="215.2" r="2.3"/><circle cx="582.1" cy="224.4" r="2.3"/><circle cx="584.4" cy="233.7" r="2.3"/><circle cx="586.4" cy="243.0" r="2.3"/><circle cx="588.1" cy="252.4" r="2.3"/><circle cx="589.5" cy="261.9" r="2.3"/><circle cx="590.6" cy="271.4" r="2.3"/><circle cx="591.4" cy="280.9" r="2.3"/><circle cx="591.8" cy="290.4" r="2.3"/></g><circle class="halo-motif halo" cx="300" cy="300" r="34"/><circle class="target" cx="300" cy="300" r="11"/></svg>
+      <figcaption><span>Schematic. 192 beams, one target. Not to scale.</span><button type="button" class="beam-pause" aria-pressed="false">Pause beams</button></figcaption>
+    </figure>
+  </div>
+  <div class="half text"><div class="half-in reveal">
+    <p class="eyebrow">Gamma Knife radiosurgery</p>
+    <h2 id="h-gk"><span class="n192">192</span> beams, focused on one target</h2>
+    <p>Gamma Knife radiosurgery is a non-invasive alternative to conventional brain surgery. The Perfexion unit treats with 192 single doses of gamma rays that converge on small and medium sized, critically located structures in the brain, delivering a dose high enough to destroy diseased tissue without damaging the surrounding healthy tissue.<sup class="fn"><a href="#fn-1">1</a></sup></p>
+    <p>It treats selected malignant and benign brain tumors, arteriovenous malformations and functional disorders including trigeminal neuralgia. It usually is an outpatient procedure, and patients typically resume their pre-surgical activities one or two days after treatment.<sup class="fn"><a href="#fn-1">1</a></sup></p>
+    <ul class="facts">
+      <li><b>7 + 2</b><span>units at U.S. hospitals, plus the company&rsquo;s own centers in Lima and Guayaquil<sup class="fn"><a href="#fn-5" id="fr-5">5</a></sup></span></li>
+      <li><b>5 of 7</b><span>U.S. units upgraded to Elekta&rsquo;s Gamma Knife Esprit, and one to Icon<sup class="fn"><a href="#fn-1">1</a></sup></span></li>
+      <li><b>780</b><span>procedures in the nine months to September 30, 2026, against 703 a year earlier<sup class="fn"><a href="#fn-5">5</a></sup></span></li>
+      <li><b>81%</b><span>indirect interest in GK Financing, co-owned with a subsidiary of Elekta, the maker of the Gamma Knife<sup class="fn"><a href="#fn-1">1</a></sup></span></li>
+    </ul>
+  </div></div>
+</section>
+
+<section id="sites" class="split sec-white sites" aria-labelledby="h-sites">
+  <div class="half text"><div class="half-in reveal">
+    <p class="eyebrow">Where patients are treated</p>
+    <h2 id="h-sites">Fourteen sites, from Oregon to Lima</h2>
+    <h3><i class="key own" aria-hidden="true"></i>Six centers the company runs</h3>
+    <dl class="ruled tight">
+      <div><dt>Providence, Warwick, Woonsocket</dt><dd>Radiation therapy in Rhode Island, 60% interest since May 2024. The radiation oncology team was rebuilt through a professional services agreement with Brown University Health.<sup class="fn"><a href="#fn-6" id="fr-6">6</a></sup></dd></div>
+      <div><dt>Puebla, Mexico</dt><dd>Radiation therapy, 85% owned, treating since July 2024. Patients there previously traveled to Mexico City for radiation therapy.<sup class="fn"><a href="#fn-6">6</a><span class="sep">,</span><a href="#fn-1">1</a></sup></dd></div>
+      <div><dt>Lima, Peru</dt><dd>Gamma Knife Esprit, the first in Latin America and the only Gamma Knife in Peru.<sup class="fn"><a href="#fn-6">6</a></sup></dd></div>
+      <div><dt>Guayaquil, Ecuador</dt><dd>The only Gamma Knife in Ecuador.<sup class="fn"><a href="#fn-6">6</a></sup></dd></div>
+    </dl>
+    <h3><i class="key lease" aria-hidden="true"></i>Eight U.S. hospital partners</h3>
+    <ul class="hosp">
+      <li>Southwest Texas Methodist Hospital<span>San Antonio, Texas</span></li>
+      <li>Central Mississippi Medical Center<span>Jackson, Mississippi</span></li>
+      <li>OSF Saint Francis Medical Center<span>Peoria, Illinois</span></li>
+      <li>Albuquerque Regional Medical Center<span>Albuquerque, New Mexico</span></li>
+      <li>Northern Westchester Hospital<span>Mount Kisco, New York</span></li>
+      <li>PeaceHealth Sacred Heart at RiverBend<span>Eugene, Oregon</span></li>
+      <li>Methodist Hospital<span>Merrillville, Indiana</span></li>
+      <li>Orlando Health Cancer Institute<span>Orlando, Florida (proton beam)</span></li>
+    </ul>
+    <p class="note">Sites as of September 30, 2026.<sup class="fn"><a href="#fn-1">1</a><span class="sep">,</span><a href="#fn-5">5</a></sup></p>
+  </div></div>
+  <figure class="half map"><img src="img/sites-map.svg" alt="Map of North and South America marking the six company-run centers with solid dots and the eight U.S. hospital partners with rings" width="2116" height="2440"><figcaption>Base map from ashs.com; markers placed at the current sites</figcaption></figure>
+</section>
+
+<section id="results" class="sec-tint results" aria-labelledby="h-results">
+<div class="wrap">
+  <div class="res-grid">
+    <div class="res-copy reveal">
+      <p class="eyebrow">Financial results</p>
+      <h2 id="h-results">Revenue up 14% in the first nine months of 2026</h2>
+      <p class="lead">$23.1 million against $20.4 million. Direct Patient Services rose 27% to $13.5 million; equipment leasing was $9.6 million against $9.7 million.<sup class="fn"><a href="#fn-2">2</a></sup></p>
+      <p>Proton beam revenue increased to $6.3 million from $5.7 million, reflecting higher average reimbursement, and procedure volume at the Gamma Knife centers in Peru and Ecuador rose 30.7%.<sup class="fn"><a href="#fn-2">2</a></sup></p>
+      <blockquote><p>&ldquo;We continue to focus on positioning the Company for long-term success by building on our established presence in radiation oncology and pursuing opportunities to expand the reach and capabilities of our technology and services.&rdquo;</p><p class="by">Ray Stachowiak, Executive Chairman, November 12, 2026<sup class="fn"><a href="#fn-2">2</a></sup></p></blockquote>
+    </div>
+    <figure class="chart reveal" data-viz>
+      <figcaption>Annual revenue, 2021 to 2025<sup class="fn"><a href="#fn-7" id="fr-7">7</a></sup></figcaption>
+      <ol class="bars"><li><b>$17.6M</b><i style="--h:0.6220" aria-hidden="true"></i><span>2021</span></li><li><b>$19.7M</b><i style="--h:0.6968" aria-hidden="true"></i><span>2022</span></li><li><b>$21.3M</b><i style="--h:0.7525" aria-hidden="true"></i><span>2023</span></li><li class="new"><b>$28.3M</b><i style="--h:1.0000" aria-hidden="true"></i><span>2024</span></li><li class="new"><b>$28.1M</b><i style="--h:0.9909" aria-hidden="true"></i><span>2025</span></li></ol>
+      <p class="note">2024 and 2025 (darker) include the Rhode Island centers, acquired May 7, 2024, and Puebla, which began treating in July 2024.</p>
+    </figure>
+  </div>
+  <div class="table-scroll reveal">
+    <table class="fin q">
+      <caption>Quarterly results, US$ thousands, unaudited</caption>
+      <thead><tr><th scope="col">2026 against 2025</th><th scope="col" class="num">Q1</th><th scope="col" class="num">Q2</th><th scope="col" class="num">Q3</th><th scope="col" class="num">Nine months</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Revenue 2026</th><td class="num">7,084</td><td class="num">8,430</td><td class="num">7,624</td><td class="num">23,138</td></tr>
+        <tr><th scope="row">Revenue 2025</th><td class="num">6,112</td><td class="num">7,071</td><td class="num">7,171</td><td class="num">20,354</td></tr>
+        <tr><th scope="row">Net loss 2026</th><td class="num">(612)</td><td class="num">(514)</td><td class="num">(620)</td><td class="num">(1,746)</td></tr>
+        <tr><th scope="row">Net loss 2025</th><td class="num">(625)</td><td class="num">(280)</td><td class="num">(17)</td><td class="num">(922)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Net loss is the amount attributable to American Shared Hospital Services.<sup class="fn"><a href="#fn-8" id="fr-8">8</a><span class="sep">,</span><a href="#fn-9" id="fr-9">9</a><span class="sep">,</span><a href="#fn-2">2</a></sup></p>
+  <details class="full">
+    <summary>Full statement of operations and balance sheet items, as released</summary>
+    <div class="table-scroll">
+      <table class="fin">
+        <caption>Condensed consolidated statement of operations, US$ thousands, unaudited</caption>
+        <thead><tr><th scope="col">Line</th><th scope="col" class="num">Q3 2026</th><th scope="col" class="num">Q3 2025</th><th scope="col" class="num">9M 2026</th><th scope="col" class="num">9M 2025</th></tr></thead>
+        <tbody><tr><th scope="row">Revenues</th><td class="num">7,624</td><td class="num">7,171</td><td class="num">23,138</td><td class="num">20,354</td></tr><tr><th scope="row">Costs of revenue</th><td class="num">6,105</td><td class="num">5,585</td><td class="num">18,898</td><td class="num">16,196</td></tr><tr><th scope="row">Gross margin</th><td class="num">1,519</td><td class="num">1,586</td><td class="num">4,240</td><td class="num">4,158</td></tr><tr><th scope="row">Selling and administrative expense</th><td class="num">1,803</td><td class="num">1,538</td><td class="num">5,755</td><td class="num">5,092</td></tr><tr><th scope="row">Interest expense</th><td class="num">480</td><td class="num">392</td><td class="num">1,083</td><td class="num">1,253</td></tr><tr><th scope="row">Operating loss</th><td class="num">(764)</td><td class="num">(344)</td><td class="num">(2,598)</td><td class="num">(2,187)</td></tr><tr><th scope="row">Interest and other income</th><td class="num">21</td><td class="num">63</td><td class="num">122</td><td class="num">172</td></tr><tr><th scope="row">Loss before income taxes</th><td class="num">(743)</td><td class="num">(281)</td><td class="num">(2,476)</td><td class="num">(2,015)</td></tr><tr><th scope="row">Income tax expense (benefit)</th><td class="num">163</td><td class="num">48</td><td class="num">390</td><td class="num">(296)</td></tr><tr><th scope="row">Net loss</th><td class="num">(906)</td><td class="num">(329)</td><td class="num">(2,866)</td><td class="num">(1,719)</td></tr><tr><th scope="row">Less: loss attributable to non-controlling interests</th><td class="num">286</td><td class="num">312</td><td class="num">1,120</td><td class="num">797</td></tr><tr><th scope="row">Net loss attributable to the company</th><td class="num">(620)</td><td class="num">(17)</td><td class="num">(1,746)</td><td class="num">(922)</td></tr><tr><th scope="row">Loss per share, basic and diluted ($)</th><td class="num">(0.09)</td><td class="num">(0.00)</td><td class="num">(0.26)</td><td class="num">(0.14)</td></tr><tr><th scope="row">Adjusted EBITDA (non-GAAP)</th><td class="num">1,363</td><td class="num">1,944</td><td class="num">3,828</td><td class="num">4,593</td></tr></tbody>
+      </table>
+    </div>
+    <ul class="bs">
+      <li><span>Cash, cash equivalents and restricted cash</span><b>$9.5M</b><em>$3.7M at December 31, 2025</em></li>
+      <li><span>Current debt, including a $1.9M related-party note</span><b>$17.5M</b><em>$17.3M at December 31, 2025</em></li>
+      <li><span>Shareholders&rsquo; equity, excluding non-controlling interests</span><b>$22.6M</b><em>$24.0M at December 31, 2025</em></li>
+    </ul>
+    <p class="note">Balance sheet at September 30, 2026. Read it with the liquidity and debt notes in the Form 10-Q.<sup class="fn"><a href="#fn-2">2</a><span class="sep">,</span><a href="#fn-5">5</a></sup></p>
+  </details>
+</div>
+</section>
+
+<section id="growth" class="sec-white growth" aria-labelledby="h-growth">
+  <figure class="wide"><img src="img/mevion-s250.jpg" alt="Treatment room with a MEVION S250 proton therapy system: rotating gantry and patient couch" width="1300" height="505"><figcaption>MEVION S250 proton therapy system &middot; image as published on ashs.com</figcaption></figure>
+  <div class="wrap"><div class="grow reveal">
+    <div class="grow-head"><p class="eyebrow">What comes next</p>
+    <h2 id="h-growth">New capacity in Mexico and Rhode Island</h2></div>
+    <ol class="steps">
+      <li><b>Through April 2033 &middot; Orlando</b><p>Orlando Health extended its proton beam therapy lease by seven years, from April 6, 2026. The relationship has run for almost two decades.<sup class="fn"><a href="#fn-10" id="fr-10">10</a><span class="sep">,</span><a href="#fn-6">6</a></sup></p></li>
+      <li><b>Mid-2027 expected &middot; Guadalajara</b><p>A joint venture with Hospital San Javier, 70% held by the company, to upgrade the hospital&rsquo;s Gamma Knife to an Esprit and begin treating patients.<sup class="fn"><a href="#fn-2">2</a><span class="sep">,</span><a href="#fn-5">5</a></sup></p></li>
+      <li><b>Certificate of Need held &middot; Bristol, R.I.</b><p>Approval for radiation therapy granted April 2024 and land acquired February 2025, where the company expects to build a linear accelerator center.<sup class="fn"><a href="#fn-1">1</a></sup></p></li>
+      <li><b>Certificate of Need held &middot; Johnston, R.I.</b><p>Approval granted December 2024 for a freestanding proton beam center. The company has identified the site and completed an engineering feasibility study, and says partnerships with Care New England and CharterCare Health will support the center&rsquo;s development.<sup class="fn"><a href="#fn-1">1</a><span class="sep">,</span><a href="#fn-6">6</a></sup></p></li>
+      <li><b>Mid-2027 or later &middot; equipment</b><p>Two Gamma Knife Esprit upgrades and two linear accelerator systems are under commitment. One accelerator is reserved for a future customer site.<sup class="fn"><a href="#fn-5">5</a></sup></p></li>
+    </ol>
+  </div></div>
+</section>
+
+<section id="leadership" class="split sec-tint lead-sec" aria-labelledby="h-lead">
+  <div class="half field"><div class="half-in reveal">
+    <p class="eyebrow">Heritage and partners</p>
+    <h2 id="h-lead">A public company since 1984</h2>
+    <p>The predecessor partnership was formed in June 1980, the company was incorporated in California in 1983, and its first Gamma Knife began treating in September 1991.<sup class="fn"><a href="#fn-1">1</a></sup></p>
+    <h3>Partners the company names</h3>
+    <ul class="partners">
+      <li>Brown University Health<span>Rhode Island radiation oncology</span></li>
+      <li>Orlando Health<span>Proton beam therapy</span></li>
+      <li>Elekta<span>Co-owner of GK Financing</span></li>
+      <li>Hospital San Javier<span>Guadalajara joint venture</span></li>
+      <li>Care New England, CharterCare Health<span>Rhode Island partnerships</span></li>
+    </ul>
+  </div></div>
+  <div class="half text"><div class="half-in reveal">
+    <h3>Management</h3>
+    <dl class="people">
+      <div><dt>Raymond C. Stachowiak</dt><dd>Executive Chairman; chief executive 2020 to 2023 and 2024 to 2025, earlier President and CEO of Shared Imaging<sup class="fn"><a href="#fn-11" id="fr-11">11</a></sup></dd></div>
+      <div><dt>Craig K. Tagawa</dt><dd>President and Interim Chief Executive Officer; with the company since 1988 and Chief Executive of GK Financing</dd></div>
+      <div><dt>Alexis N. Tirrito (Wallace)</dt><dd>Interim Chief Financial Officer, Chief Accounting Officer and Secretary<sup class="fn"><a href="#fn-12" id="fr-12">12</a></sup></dd></div>
+      <div><dt>Ranjit Pradhan</dt><dd>Senior Vice President, Sales and Marketing</dd></div>
+      <div><dt>Gregory A. Mercurio Jr.</dt><dd>Senior Vice President, Radiation Oncology</dd></div>
+      <div><dt>Ernest R. Bates</dt><dd>Senior Vice President, International Sales and Marketing<sup class="fn"><a href="#fn-6">6</a></sup></dd></div>
+    </dl>
+    <h3>Board, with the Executive Chairman</h3>
+    <dl class="people">
+      <div><dt>Daniel G. Kelly, Jr.</dt><dd>Lead Director; former partner of Davis Polk &amp; Wardwell</dd></div>
+      <div><dt>Kathleen Miles</dt><dd>Former Chief Counsel, Public Finance, PNC Financial Services Group</dd></div>
+      <div><dt>Vicki L. Wilson</dt><dd>Director of Finance and Administration, Illinois Department of Transportation</dd></div>
+    </dl>
+    <p class="own">The Executive Chairman reported beneficial ownership of 38.7% of the common stock, including shares he can acquire through restricted stock units and a warrant.<sup class="fn"><a href="#fn-13" id="fr-13">13</a></sup></p>
+  </div></div>
+</section>
+
+<section id="investors" class="split sec-white inv" aria-labelledby="h-inv">
+  <div class="half text"><div class="half-in reveal">
+    <p class="eyebrow">Investors</p>
+    <h2 id="h-inv">Results, filings and news</h2>
+    <ol class="news"><li><time datetime="2026-11-12">Nov 12, 2026</time><a class="tl-link" href="https://www.sec.gov/Archives/edgar/data/744825/000143774926036445/ex_1043572.htm" target="_blank" rel="noopener">American Shared Hospital Services Reports Third Quarter and Nine-Month 2026 Financial Results</a></li><li><time datetime="2026-08-13">Aug 13, 2026</time><a class="tl-link" href="https://www.sec.gov/Archives/edgar/data/744825/000143774926027549/ex_1004185.htm" target="_blank" rel="noopener">American Shared Hospital Services Reports Second Quarter and First Half 2026 Financial Results</a></li><li><time datetime="2026-05-14">May 14, 2026</time><a class="tl-link" href="https://www.sec.gov/Archives/edgar/data/744825/000143774926016933/ex_962540.htm" target="_blank" rel="noopener">American Shared Hospital Services Reports First Quarter 2026 Financial Results</a></li><li><time datetime="2026-03-31">Mar 31, 2026</time><a class="tl-link" href="https://www.sec.gov/Archives/edgar/data/744825/000143774926010560/ex_939595.htm" target="_blank" rel="noopener">American Shared Hospital Services Reports Fourth Quarter and Full Year 2025 Financial Results</a></li><li><time datetime="2026-03-19">Mar 19, 2026</time><a class="tl-link" href="https://www.sec.gov/Archives/edgar/data/744825/000143774926008996/asha20260319_8k.htm" target="_blank" rel="noopener">Form 8-K: seven-year extension of the Orlando Health proton therapy lease</a></li></ol>
+    <p class="more"><a class="tl-link" href="https://www.ashs.com/investors/press-releases/?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=americansharedhospitalservices-ir-2026-12&amp;utm_content=news" target="_blank" rel="noopener">All company press releases</a> <a class="tl-link" href="https://www.ashs.com/investors/webcasts/?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=americansharedhospitalservices-ir-2026-12&amp;utm_content=news" target="_blank" rel="noopener">Earnings call webcasts</a></p>
+  </div></div>
+  <div class="half field"><div class="half-in reveal contact">
+    <p class="big-ticker">AMS<span>NYSE American</span></p>
+    <div class="cta"><a class="btn btn-primary-light" href="https://www.ashs.com/wp-content/uploads/2026/04/ASHS2025.pdf?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=americansharedhospitalservices-ir-2026-12&amp;utm_content=annual-report" target="_blank" rel="noopener">Read the 2025 Annual Report <span class="arw">&rarr;</span></a> <a class="btn btn-ghost-light" href="https://www.sec.gov/Archives/edgar/data/744825/000143774926036445/ex_1043572.htm" target="_blank" rel="noopener">Explore Quarterly Results</a> <a class="btn btn-ghost-light" href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0000744825&amp;type=&amp;dateb=&amp;owner=include&amp;count=40" target="_blank" rel="noopener">SEC filings</a></div>
+    <h3>Investor relations</h3>
+    <p>Kirin Smith, President, PCG Advisory, Inc.<br><a href="mailto:ksmith@pcgadvisory.com">ksmith@pcgadvisory.com</a><sup class="fn"><a href="#fn-2">2</a></sup></p>
+    <h3>Company</h3>
+    <p>601 Montgomery Street, Suite 850, San Francisco, CA 94111<br><a href="tel:+14157885300">415.788.5300</a><br><a href="mailto:info@ashs.com">info@ashs.com</a></p>
+  </div></div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+<h2 class="src-h">Sources</h2>
+<ol class="sources"><li id="fn-1"><a href="https://www.sec.gov/Archives/edgar/data/744825/000143774926010731/asha20251231_10k.htm" target="_blank" rel="noopener">Form 10-K for the year ended December 31, 2025, filed March 31, 2026</a> <a class="back" href="#fr-1" aria-label="Back to text">&uarr;</a></li><li id="fn-2"><a href="https://www.sec.gov/Archives/edgar/data/744825/000143774926036445/ex_1043572.htm" target="_blank" rel="noopener">Release, &ldquo;American Shared Hospital Services Reports Third Quarter and Nine-Month 2026 Financial Results&rdquo;, November 12, 2026</a> <a class="back" href="#fr-2" aria-label="Back to text">&uarr;</a></li><li id="fn-3"><a href="https://www.sec.gov/Archives/edgar/data/744825/000143774926010560/ex_939595.htm" target="_blank" rel="noopener">Release, &ldquo;Fourth Quarter and Full Year 2025 Financial Results&rdquo;, March 31, 2026</a> <a class="back" href="#fr-3" aria-label="Back to text">&uarr;</a></li><li id="fn-4"><a href="https://www.ashs.com/what-we-do/?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=americansharedhospitalservices-ir-2026-12&amp;utm_content=sources" target="_blank" rel="noopener">Company website, ashs.com (home, about, what we do, technology and leadership pages), read December 31, 2026</a> <a class="back" href="#fr-4" aria-label="Back to text">&uarr;</a></li><li id="fn-5"><a href="https://www.sec.gov/Archives/edgar/data/744825/000143774926036845/asha20260930_10q.htm" target="_blank" rel="noopener">Form 10-Q for the quarter ended September 30, 2026, filed November 13, 2026</a> <a class="back" href="#fr-5" aria-label="Back to text">&uarr;</a></li><li id="fn-6"><a href="https://www.ashs.com/wp-content/uploads/2026/04/ASHS2025.pdf?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=americansharedhospitalservices-ir-2026-12&amp;utm_content=annual-report" target="_blank" rel="noopener">2025 Annual Report, shareholder letter dated April 30, 2026</a> <a class="back" href="#fr-6" aria-label="Back to text">&uarr;</a></li><li id="fn-7">Forms 10-K for 2022, 2023 and 2025 (annual revenue 2021 to 2025): <a href="https://www.sec.gov/Archives/edgar/data/744825/000143774923008796/0001437749-23-008796-index.htm" target="_blank" rel="noopener">2022 filing</a> <a href="https://www.sec.gov/Archives/edgar/data/744825/000143774924010308/0001437749-24-010308-index.htm" target="_blank" rel="noopener">2023 filing</a> <a href="https://www.sec.gov/Archives/edgar/data/744825/000143774926010731/0001437749-26-010731-index.htm" target="_blank" rel="noopener">2025 filing</a> <a class="back" href="#fr-7" aria-label="Back to text">&uarr;</a></li><li id="fn-8"><a href="https://www.sec.gov/Archives/edgar/data/744825/000143774926016933/ex_962540.htm" target="_blank" rel="noopener">Release, &ldquo;First Quarter 2026 Financial Results&rdquo;, May 14, 2026</a> <a class="back" href="#fr-8" aria-label="Back to text">&uarr;</a></li><li id="fn-9"><a href="https://www.sec.gov/Archives/edgar/data/744825/000143774926027549/ex_1004185.htm" target="_blank" rel="noopener">Release, &ldquo;Second Quarter and First Half 2026 Financial Results&rdquo;, August 13, 2026</a> <a class="back" href="#fr-9" aria-label="Back to text">&uarr;</a></li><li id="fn-10"><a href="https://www.sec.gov/Archives/edgar/data/744825/000143774926008996/asha20260319_8k.htm" target="_blank" rel="noopener">Form 8-K filed March 19, 2026 (Orlando Health lease, Amendment Two)</a> <a class="back" href="#fr-10" aria-label="Back to text">&uarr;</a></li><li id="fn-11"><a href="https://www.sec.gov/Archives/edgar/data/744825/000143774926014145/asha20260429_def14a.htm" target="_blank" rel="noopener">Definitive proxy statement (Schedule 14A), filed April 30, 2026</a> <a class="back" href="#fr-11" aria-label="Back to text">&uarr;</a></li><li id="fn-12"><a href="https://www.sec.gov/Archives/edgar/data/744825/000143774926023433/asha20260710c_8k.htm" target="_blank" rel="noopener">Form 8-K filed July 13, 2026 (interim Chief Financial Officer)</a> <a class="back" href="#fr-12" aria-label="Back to text">&uarr;</a></li><li id="fn-13"><a href="https://www.sec.gov/Archives/edgar/data/744825/000143774926040681/" target="_blank" rel="noopener">Schedule 13D/A, Amendment No. 12, R. C. Stachowiak, filed December 23, 2026</a> <a class="back" href="#fr-13" aria-label="Back to text">&uarr;</a></li></ol>
+<p class="foot-links"><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0000744825&amp;type=&amp;dateb=&amp;owner=include&amp;count=40" target="_blank" rel="noopener">SEC filings on EDGAR</a> <a href="https://www.ashs.com/investors/?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=americansharedhospitalservices-ir-2026-12&amp;utm_content=footer" target="_blank" rel="noopener">Company investor page</a></p>
+    <p class="fls"><b>About this page:</b> This is an independent design concept and is not the official American Shared Hospital Services investor relations website. It is not affiliated with, endorsed by, or maintained by American Shared Hospital Services. Figures were assembled from public materials at a point in time and may be outdated; verify every figure against the company's official SEC filings. For official information, visit <a href="https://www.ashs.com/investors/">ashs.com/investors</a>.</p>
+    <p class="fls"><b>Forward-Looking Statements:</b> This website contains forward-looking statements within the meaning of the Private Securities Litigation Reform Act of 1995, including statements regarding the company's liquidity, its debt under agreements it was found to be in default of and the forbearance that currently runs to June 30, 2027 and requires the company to pursue a sale of all or a portion of its assets, and its ability to continue as a going concern, about which its Form 10-Q for the quarter ended September 30, 2026 says there is substantial doubt; treatment volumes, reimbursement rates and collections; the renewal or expiry of customer contracts and dependence on a small number of customers; the timing, financing and completion of new and upgraded centers; physician staffing; and risks of operating outside the United States. These statements involve known and unknown risks, uncertainties, and other factors that may cause actual results to differ materially from those expressed or implied. We undertake no obligation to update any forward-looking statements except as required by law. See the company's SEC filings, including its most recent 10-K and 10-Q, for a full discussion of risk factors.</p>
+    <p class="market-note">Market data, where shown, is delayed at least 15 minutes and provided for this concept only. Real-time quotes and official figures are available through the company's investor relations site and SEC filings. This page shows no share quote. Figures are from American Shared Hospital Services' filings and releases through December 23, 2026. Equipment images are as published on ashs.com; product names and marks belong to their owners, including Elekta and Mevion.</p>
+  </div>
+</footer>
+
+<script>
+/* mediaconsole motion: inlined by scaffold.mjs at the end of body, identical on every page; never edit it.
+   Sets html.js, runs the ONE reveal observer (fires the mc:reveal hook), scroll-spy, hamburger aria, and the
+   #hero-motif .paused toggle (off-screen, hidden tab, [data-motif-toggle]). Null-guarded: a failure reveals everything. */
+(function(){
+  var d=document,root=d.documentElement;
+  root.classList.add('js');
+  var reduce=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var hasIO='IntersectionObserver' in window;
+  function fire(el,name,detail){
+    var ev;
+    try{ev=new CustomEvent(name,{bubbles:true,detail:detail})}
+    catch(x){ev=d.createEvent('CustomEvent');ev.initCustomEvent(name,true,false,detail)}
+    el.dispatchEvent(ev);
+  }
+  /* mc:reveal fires ONCE per .reveal element, bubbling, as .in lands; detail.reduced is true under reduced motion.
+     Components hook here (counters.js) instead of adding a second observer. */
+  function show(el){
+    if(el.classList.contains('in'))return;
+    el.classList.add('in');
+    fire(el,'mc:reveal',{reduced:reduce});
+  }
+  try{
+    var els=[].slice.call(d.querySelectorAll('.reveal'));
+    if(reduce||!hasIO){els.forEach(show)}
+    else{
+      var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);show(e.target)}})},{threshold:.12});
+      els.forEach(function(el){io.observe(el)});
+    }
+  }catch(err){root.classList.remove('js');[].forEach.call(d.querySelectorAll('.reveal'),function(el){el.classList.add('in')})}
+  try{
+    var burger=d.querySelector('.nav-burger'),links=d.getElementById('nav-links'),nav=d.querySelector('.site-nav');
+    if(burger&&links){
+      var setOpen=function(o){links.classList.toggle('open',o);burger.setAttribute('aria-expanded',o?'true':'false')};
+      burger.addEventListener('click',function(){setOpen(!links.classList.contains('open'))});
+      links.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a'))setOpen(false)});
+      d.addEventListener('keydown',function(e){if((e.key==='Escape'||e.key==='Esc')&&links.classList.contains('open')){setOpen(false);burger.focus()}});
+    }
+    if(nav){var onScroll=function(){nav.classList.toggle('scrolled',window.scrollY>8)};window.addEventListener('scroll',onScroll,{passive:true});onScroll()}
+  }catch(err){}
+  try{
+    var na=[].slice.call(d.querySelectorAll('.nav-links a[href^="#"]:not(.btn)'));
+    if(na.length&&hasIO){
+      var so=new IntersectionObserver(function(en){en.forEach(function(e){
+        if(!e.isIntersecting)return;var id='#'+e.target.id;
+        na.forEach(function(a){var on=a.getAttribute('href')===id;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+      })},{rootMargin:'-40% 0px -55% 0px'});
+      na.forEach(function(a){var t=d.getElementById(a.getAttribute('href').slice(1));if(t)so.observe(t)});
+    }
+  }catch(err){}
+  /* hero motif pause: toggles .paused on #hero-motif (off-screen, hidden tab, or the user's [data-motif-toggle]).
+     The class is the whole contract: substrate CSS pauses every CSS animation inside it; JS motifs watch it (wave.js). */
+  try{
+    var motif=d.getElementById('hero-motif');
+    if(motif&&!reduce){
+      var hero=d.getElementById('hero')||motif,hv=true,user=false,tg=[].slice.call(d.querySelectorAll('[data-motif-toggle]'));
+      var sm=function(){var p=user||!hv||d.hidden;motif.classList.toggle('paused',p)};
+      if(hasIO)new IntersectionObserver(function(en){en.forEach(function(e){hv=e.isIntersecting});sm()},{threshold:0}).observe(hero);
+      d.addEventListener('visibilitychange',sm);
+      tg.forEach(function(b){
+        b.setAttribute('aria-pressed','false');
+        b.addEventListener('click',function(){user=!user;tg.forEach(function(t){t.setAttribute('aria-pressed',user?'true':'false')});sm()});
+      });
+    }
+  }catch(err){}
+})();
+</script>
+<script>
+(function(){
+  var rig=document.getElementById('beam-rig'),btn=rig&&rig.querySelector('.beam-pause');
+  if(!rig||!btn)return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){btn.hidden=true;return}
+  var seen=true,held=false;
+  function sync(){rig.classList.toggle('paused',held||!seen||document.hidden)}
+  btn.addEventListener('click',function(){held=!held;btn.setAttribute('aria-pressed',held?'true':'false');btn.textContent=held?'Play beams':'Pause beams';sync()});
+  new IntersectionObserver(function(en){en.forEach(function(e){seen=e.isIntersecting});sync()},{threshold:0}).observe(rig);
+  document.addEventListener('visibilitychange',sync);
+})();
+</script>
+</body>
+</html>
